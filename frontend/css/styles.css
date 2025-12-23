@@ -1,0 +1,6 @@
+/* css/styles.css */
+body { background: #f8f9fa; }
+.product-card { min-height: 100%; display:flex; flex-direction:column; }
+.product-card .card-body { flex: 1; }
+.card-price { font-size: 1.1rem; font-weight:600; }
+.small-muted { font-size: 0.85rem; color: #0e2131; }

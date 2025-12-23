@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap 5 - Framework CSS para estilos y componentes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Estilos personalizados del proyecto -->
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <title>mini-ecommerce</title>
+</head>
+<body>
+
+    <!-- Barra de navegación superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <!-- Logo/nombre de la tienda -->
+            <a class="navbar-brand" href="#">MINI - ECOMMERCE</a>
+            <!-- Botón del carrito con contador de productos -->
+            <button class="btn btn-outline-light" id="btn-carrito" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCarrito" aria-controls="offcanvasCarrito">
+                Carrito <span class="badge bg-light text-dark" id="badge-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido principal de la aplicación -->
+    <main>
+        <!-- Área para mostrar mensajes al usuario -->
+        <div id="mensaje"></div>
+
+        <!-- Sección de búsqueda/filtro de productos -->
+        <div class="row mb-3">
+            <div class="col-md">
+                
+                <!-- Campo de búsqueda de productos -->
+                <input id="input-buscar" class="form-control" placeholder="Buscar producto...">
+            </div>
+        </div>
+
+        <!-- Contenedor donde se muestran los productos disponibles -->
+        <div class="row gy-3" id="productos"></div>
+    </main>
+
+    <!-- Panel lateral del carrito (se desliza desde la derecha) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCarrito" aria-labelledby="offcanvasCarritoLabel">
+
+        <!-- Encabezado del carrito -->
+        <div class="offcanvas-header">
+            <h5 id="offcanvasCarritoLabel">Carrito</h5>
+
+            <!-- Botón para cerrar el carrito -->
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+
+        <!-- Contenido del carrito -->
+        <div class="offcanvas-body d-flex flex-column">
+
+            <!-- Lista de productos en el carrito -->
+            <div id="carrito-list" class="mb-3"></div>
+
+            <!-- Sección inferior con total y botón de compra -->
+            <div class="mt-auto">
+
+                <!-- Mostrar el total del carrito -->
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total:</strong>
+                    <span id="carrito-total">$0.00</span>
+                </div>
+
+
+                <!-- Botón para proceder al checkout -->
+                <button id="btn-checkout" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#modalCheckout">Realizar pedido</button>
+            </div>          
+        </div>
+     </div>
+    
+    <!-- Ventana modal para confirmar el pedido -->
+    <div class="modal fade" id="modalCheckout" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content">
+                <!-- Encabezado del modal -->
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmar pedido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <!-- Contenido del modal -->
+                <div class="modal-body">
+                    <!-- Formulario para datos del pedido -->
+                    <form id="form-checkout">
+                        <div class="mb-3">
+                            <!-- Campo para ID del cliente -->
+                            <label for="clienteId" class="form-label">Cliente (ID)</label>
+                            <input id="clienteId" class="form-control" type="number" min="1" required />
+                            <div class="form-text">Ingresa el ID del cliente (usa el creado en el backend o 1 si hiciste seed).</div>
+                        </div>
+                        <!-- Área para mostrar alertas/mensajes durante el checkout -->
+                        <div id="checkout-alert" class="alert d-none" role="alert"></div>
+                    </form>
+                </div>
+                <!-- Botones del modal -->
+                <div class="modal-footer">
+                    <button id="confirmar-pedido" type="button" class="btn btn-primary">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- Bootstrap JavaScript - Para funcionalidad de componentes (modales, offcanvas, etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Archivo JavaScript principal de la aplicación (módulo ES6) -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
