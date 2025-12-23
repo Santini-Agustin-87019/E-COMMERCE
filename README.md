@@ -1,6 +1,8 @@
-# Parcial 2025 - DDS
+# E-COMMERCE SIMPLE
 
-Repositorio con el código del parcial 2025 de la materia Diseño de Software (DDS).
+## Descripción
+
+Este es un proyecto de e-commerce simple que incluye un backend construido con Node.js, Express y Sequelize (utilizando SQLite como base de datos) y un frontend desarrollado con HTML, CSS y JavaScript puro. La aplicación permite gestionar productos, clientes y pedidos, ofreciendo una interfaz básica para interactuar con el sistema.
 
 ## Estructura del Proyecto
 
